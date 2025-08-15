@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — partonthemove</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="brand"><a href="index.html">partonthemove</a></div>
+      <nav class="nav">
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a class="active" href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="cart-btn-3" class="icon-btn" aria-label="Cart"><span class="cart-count" id="cart-count-3">0</span> 🛒</button>
+        <button id="hamburger-3" class="icon-btn hamburger">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu-3" class="mobile-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="mobile-cart-row">
+        <button id="mobile-cart-open-3" class="btn">Open Cart 🛒 <span id="mc-count-3">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1>About partonthemove</h1>
+      <p>partonthemove is a local automotive parts supplier dedicated to connecting drivers with reliable parts quickly. We believe in transparency, quality, and fast local service.</p>
+    </section>
+
+    <section class="about-grid">
+      <div>
+        <h3>Our Mission</h3>
+        <p>To make car maintenance straightforward by providing accessible parts and simple ordering via WhatsApp.</p>
+      </div>
+      <div>
+        <h3>Our Values</h3>
+        <ul>
+          <li>Quality parts</li>
+          <li>Fast local support</li>
+          <li>Customer-first service</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- cart modal -->
+  <div id="cart-modal-3" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="cart-close-3">✕</button>
+      <h3>Your Cart</h3>
+      <div id="cart-items-3"></div>
+      <div class="cart-summary">
+        <p>Total: <span id="cart-total-3">₦0.00</span></p>
+        <div class="cart-actions">
+          <a id="whatsapp-link-3" class="btn" href="#" target="_blank">Proceed with Order (WhatsApp)</a>
+          <button id="clear-cart-3" class="btn ghost">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><h4>partonthemove</h4><p>Driving parts to you.</p></div>
+      <div><h4>Contact</h4><p>Address: 123 Motorway Ave, Lagos</p><p>Phone: +234 800 000 0000</p><p>Email: hello@partonthemove.com</p></div>
+      <div><h4>Follow</h4><p><a href="#">Instagram</a></p><p><a href="#">Facebook</a></p><p><a href="#">TikTok</a></p></div>
+    </div>
+    <p class="copyright">© <span id="year-3"></span> partonthemove</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

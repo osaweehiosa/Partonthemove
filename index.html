@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>partonthemove — Home</title>
+
+  <!-- Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="brand">
+        <a href="index.html">partonthemove</a>
+      </div>
+
+      <nav class="nav">
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cart-btn" class="icon-btn" aria-label="Cart">
+          <span class="cart-count" id="cart-count">0</span>
+          🛒
+        </button>
+
+        <button id="hamburger" class="icon-btn hamburger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile menu which also contains cart shortcut -->
+    <div id="mobile-menu" class="mobile-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="mobile-cart-row">
+        <button id="mobile-cart-open" class="btn">Open Cart 🛒 <span id="mc-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO with video -->
+  <main>
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <!-- You can replace with your own car header video. This uses a short royalty-free snippet link as fallback. -->
+        <source src="pics/149878-797491481.mp4" type="video/mp4">
+        <!-- Fallback poster -->
+      </video>
+      <div class="hero-content">
+        <h1>Premium Spear Parts • Fast • Nearby</h1>
+        <p>Find essential components for your ride. Modern, reliable, and built for the road.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="products.html">Browse Products</a>
+          <a class="btn ghost" href="about.html">About partonthemove</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- sample home sections -->
+    <section class="features">
+      <div class="feature">
+        <h3>Wide Selection</h3>
+        <p>20+ high-quality parts listed with clear specs.</p>
+      </div>
+      <div class="feature">
+        <h3>Quick Orders</h3>
+        <p>Order your desired product.</p>
+      </div>
+      <div class="feature">
+        <h3>Local Pickup & Delivery</h3>
+        <p>Fast local shipping and pickup options.</p>
+      </div>
+    </section>
+
+    <!-- featured products (some examples) -->
+    <section class="featured">
+      <h2>Featured Parts</h2>
+      <div class="product-grid" id="featured-grid">
+        <!-- JS will fill a few featured items -->
+      </div>
+      <div class="center">
+        <a class="btn" href="products.html">See all products</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART MODAL -->
+  <div id="cart-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="cart-close">✕</button>
+      <h3>Your Cart</h3>
+      <div id="cart-items"></div>
+      <div class="cart-summary">
+        <p>Total: <span id="cart-total">₦0.00</span></p>
+        <div class="cart-actions">
+          <!-- WhatsApp phone: replace with your phone in international format (no +). Example: 2348000000000 -->
+          <a id="whatsapp-link" class="btn" href="#" target="_blank">Proceed with Order (WhatsApp)</a>
+          <button id="clear-cart" class="btn ghost">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>partonthemove</h4>
+        <p>Driving parts to you.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Address: 123 Motorway Ave, Lagos</p>
+        <p>Phone: +234 800 000 0000</p>
+        <p>Email: hello@partonthemove.com</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p><a href="#" target="_blank">Instagram</a></p>
+        <p><a href="#" target="_blank">Facebook</a></p>
+        <p><a href="#" target="_blank">TikTok</a></p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> partonthemove</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
