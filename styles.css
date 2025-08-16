@@ -137,6 +137,7 @@ body{
     padding:20px
 }
 
+
 .hero h1{
     font-size:2.2rem;
     margin:0 0 8px;
@@ -322,28 +323,49 @@ section{
 }
 
 /* footer */
-.site-footer{
-    padding:28px 18px;
-    background:linear-gradient(180deg,#050505,#080808);
-    border-top:1px solid rgba(255,255,255,0.02)
+.footer {
+  background-color: #121212;
+  color: #f1f1f1;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
 }
-.footer-grid{
-    display:flex;
-    gap:18px;
-    justify-content:space-between;
-    max-width:1200px;
-    margin:0 auto
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
 }
-.footer-grid h4{
-    margin:0 0 6px
+
+.footer-contact p {
+  margin: 8px 0;
+  font-size: 16px;
 }
-.site-footer a{
-    color:#ddd;
-    text-decoration:none
+
+.footer-social a {
+  color: #f1f1f1;
+  margin-right: 15px;
+  font-size: 20px;
+  transition: color 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
-.site-footer p{
-    margin:6px 0;
-    color:var(--muted)
+
+.footer-social a img {
+  vertical-align: middle;
+}
+
+.footer-social a:hover {
+  color: #1e90ff;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #bbb;
 }
 
 /* small screens */
@@ -358,4 +380,28 @@ section{
   .mobile-menu{display:none}
   .hero h1{font-size:1.6rem}
   .hero{height:46vh}
+}
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-social {
+    margin-top: 15px;
+  }
+}
+@media (max-width:700px){
+  .hero-ctas {
+    display: flex;
+    flex-direction: column; /* stack buttons vertically */
+    gap: 12px; /* space between buttons */
+    align-items: center;
+  }
+
+  .hero-ctas .btn {
+    width: 80%; /* optional: make buttons wider on small screens */
+    text-align: center;
+  }
 }

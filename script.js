@@ -1,30 +1,30 @@
 // Core script used by all pages. Handles products, cart (localStorage), modals, menus, and WhatsApp compose.
 // === Config ===
-const WHATSAPP_PHONE = "07044734471"; // replace with your number (international format, no +). Example: 2348000000000
+const WHATSAPP_PHONE = "+2347044734471"; // replace with your number (international format, no +). Example: 2348000000000
 const CURRENCY = "₦";
 
 // === Sample product data (20 items) ===
 const products = [
-  { id: "p1", title: "Brake Pads - Standard", price: 6500, img: "pics/1.jpeg" },
-  { id: "p2", title: "Air Filter", price: 2200, img: "pics/2.jpeg" },
-  { id: "p3", title: "Oil Filter", price: 1500, img: "pics/3.jpeg" },
-  { id: "p4", title: "Spark Plugs (Set)", price: 4200, img: "pics/4.jpeg" },
-  { id: "p5", title: "Headlight (Left)", price: 12000, img: "pics/5.jpeg" },
-  { id: "p6", title: "Headlight (Right)", price: 12000, img: "pics/6.jpeg" },
-  { id: "p7", title: "Timing Belt", price: 9500, img: "pics/7.jpeg" },
-  { id: "p8", title: "Battery (12V)", price: 42000, img: "pics/8.jpeg" },
-  { id: "p9", title: "Windshield Wiper (Pair)", price: 3000, img: "pics/9.jpeg" },
-  { id: "p10", title: "Radiator Hose", price: 3200, img: "pics/10.jpeg" },
-  { id: "p11", title: "Clutch Plate", price: 28000, img: "pics/11.jpeg" },
-  { id: "p12", title: "Brake Disc", price: 18500, img: "pics/12.jpeg" },
-  { id: "p13", title: "Fuel Pump", price: 13500, img: "pics/13.jpeg" },
-  { id: "p14", title: "Alternator", price: 47000, img: "pics/14.jpeg" },
-  { id: "p15", title: "Shock Absorber", price: 22000, img: "pics/15.jpeg" },
-  { id: "p16", title: "Wheel Bearing", price: 6800, img: "pics/16.jpeg" },
-  { id: "p17", title: "Exhaust Pipe", price: 7600, img: "pics/17.jpeg" },
-  { id: "p18", title: "Starter Motor", price: 29500, img: "pics/18.jpeg" },
-  { id: "p19", title: "Oxygen Sensor", price: 5400, img: "pics/19.jpeg" },
-  { id: "p20", title: "Transmission Fluid (4L)", price: 5600, img: "pics/20.jpeg" },
+  { id: "p1", title: "Brake Pads - Standard", price: 6500, img: "pics/1.jpeg", category:"Toyota"},
+  { id: "p2", title: "Air Filter", price: 2200, img: "pics/2.jpeg",category:"Caterpillar" },
+  { id: "p3", title: "Oil Filter", price: 1500, img: "pics/3.jpeg",category:"Perkins" },
+  { id: "p4", title: "Spark Plugs (Set)", price: 4200, img: "pics/4.jpeg",category:"Deutz" },
+  { id: "p5", title: "Headlight (Left)", price: 12000, img: "pics/5.jpeg",category:"Deutz" },
+  { id: "p6", title: "Headlight (Right)", price: 12000, img: "pics/6.jpeg",category:"Perkins" },
+  { id: "p7", title: "Timing Belt", price: 9500, img: "pics/7.jpeg",category:"Caterpillar" },
+  { id: "p8", title: "Battery (12V)", price: 42000, img: "pics/8.jpeg" ,category:"Toyota"},
+  { id: "p9", title: "Windshield Wiper (Pair)", price: 3000, img: "pics/9.jpeg",category:"Perkins" },
+  { id: "p10", title: "Radiator Hose", price: 3200, img: "pics/10.jpeg",category:"Deutz" },
+  { id: "p11", title: "Clutch Plate", price: 28000, img: "pics/11.jpeg",category:"Carterpillar" },
+  { id: "p12", title: "Brake Disc", price: 18500, img: "pics/12.jpeg",category:"Toyota" },
+  { id: "p13", title: "Fuel Pump", price: 13500, img: "pics/13.jpeg",category:"Toyota" },
+  { id: "p14", title: "Alternator", price: 47000, img: "pics/14.jpeg",category:"Toyota" },
+  { id: "p15", title: "Shock Absorber", price: 22000, img: "pics/15.jpeg",category:"Toyota" },
+  { id: "p16", title: "Wheel Bearing", price: 6800, img: "pics/16.jpeg",category:"Toyota" },
+  { id: "p17", title: "Exhaust Pipe", price: 7600, img: "pics/17.jpeg",category:"Toyota" },
+  { id: "p18", title: "Starter Motor", price: 29500, img: "pics/18.jpeg",category:"Toyota" },
+  { id: "p19", title: "Oxygen Sensor", price: 5400, img: "pics/19.jpeg",category:"Toyota" },
+  { id: "p20", title: "Transmission Fluid (4L)", price: 5600, img: "pics/20.jpeg",category:"Toyota" },
 ];
 
 // === Utilities ===
@@ -71,10 +71,22 @@ function renderFeatured(){
   `).join("");
 }
 
-function renderProductsGrid(){
+function renderProductsGrid(filterText = "", filterCategory = "all"){
   const el = $("#products-grid");
   if(!el) return;
-  el.innerHTML = products.map(p => `
+
+  let filtered = products.filter(p => {
+    const matchesText = p.title.toLowerCase().includes(filterText.toLowerCase());
+    const matchesCategory = (filterCategory === "all" || p.category === filterCategory);
+    return matchesText && matchesCategory;
+  });
+
+  if(filtered.length === 0){
+    el.innerHTML = `<p>No products found.</p>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(p => `
     <div class="product-card">
       <img src="${p.img}" alt="${p.title}">
       <h4>${p.title}</h4>
@@ -86,6 +98,7 @@ function renderProductsGrid(){
     </div>
   `).join("");
 }
+
 
 function updateCartCountUI(){
   const cart = loadCart();
@@ -313,8 +326,22 @@ function initPage(){
 
   // If products grid present, render
   if($("#products-grid")){
-    renderProductsGrid();
+  // initial render
+  renderProductsGrid();
+
+  const searchBar = $("#search-bar");
+  const categoryFilter = $("#category-filter");
+
+  function applyFilters(){
+    const text = searchBar.value;
+    const cat = categoryFilter.value;
+    renderProductsGrid(text, cat);
   }
+
+  searchBar.addEventListener("input", applyFilters);
+  categoryFilter.addEventListener("change", applyFilters);
+}
+
   if($("#featured-grid")){
     renderFeatured();
   }

@@ -45,6 +45,18 @@
     </section>
 
     <section class="products-section">
+      <div class="filters" style="margin:20px 0;display:flex;gap:12px;flex-wrap:wrap;">
+  <input type="text" id="search-bar" placeholder="Search products..." style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;">
+  
+  <select id="category-filter" style="padding:8px;border:1px solid #ccc;border-radius:6px;">
+    <option value="all">All Categories</option>
+    <option value="Toyota">Toyota</option>
+    <option value="Caterpillar">Caterpillar</option>
+    <option value="Perkins">Perkins</option>
+    <option value="Deutz">Deutz</option>
+  </select>
+</div>
+
       <div class="product-grid" id="products-grid">
         <!-- JS will render 20 products here -->
       </div>
@@ -67,14 +79,31 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div><h4>partonthemove</h4><p>Driving parts to you.</p></div>
-      <div><h4>Contact</h4><p>Address: 123 Motorway Ave, Lagos</p><p>Phone: +234 800 000 0000</p><p>Email: hello@partonthemove.com</p></div>
-      <div><h4>Follow</h4><p><a href="#">Instagram</a></p><p><a href="#">Facebook</a></p><p><a href="#">TikTok</a></p></div>
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-contact">
+      <p><strong>Phone:</strong> +234 704 473 4471</p>
+      <p><strong>Email:</strong> contact@example.com</p>
+      <p><strong>Address:</strong> 123 Tech Street, Lagos, Nigeria</p>
     </div>
-    <p class="copyright">© <span id="year-2"></span> partonthemove</p>
-  </footer>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+      <a href="https://x.com/partonthemove?t=_gC33g6lgAFGppgP9Kwr4Q&s=09" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+      <a href="https://www.instagram.com/partonthemove?igsh=MTRscWRhY3EzaXZoNw==" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+      <!-- TikTok as image since FontAwesome 4.7 doesn’t include it -->
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Partonthemove. All Rights Reserved.</p>
+</footer>
+
+<!-- FontAwesome 4.7 CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<!-- FontAwesome for social icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
 
   <script src="script.js"></script>
 </body>
